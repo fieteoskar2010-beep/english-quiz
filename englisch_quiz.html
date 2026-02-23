@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>English Quiz - Grade 9</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+        .quiz-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 400px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        button {
+            display: block;
+            margin: 10px auto;
+            padding: 10px;
+            width: 80%;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #result {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-box">
+    <h2>English Quiz</h2>
+    <p id="question">Loading...</p>
+    <div id="answers"></div>
+    <p id="result"></p>
+    <p>Score: <span id="score">0</span></p>
+</div>
+
+<script>
+    const quiz = [
+        {
+            question: "Choose the correct sentence:",
+            answers: ["She have finished her homework.",
+                      "She has finished her homework.",
+                      "She finished has her homework."],
+            correct: 1
+        },
+        {
+            question: "What is the past tense of 'go'?",
+            answers: ["goed", "went", "gone"],
+            correct: 1
+        },
+        {
+            question: "Translate: 'Ich freue mich auf das Wochenende.'",
+            answers: ["I look forward to the weekend.",
+                      "I am looking for the weekend.",
+                      "I wait on the weekend."],
+            correct: 0
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        const q = quiz[currentQuestion];
+        document.getElementById("question").textContent = q.question;
+        const answersDiv = document.getElementById("answers");
+        answersDiv.innerHTML = "";
+
+        q.answers.forEach((answer, index) => {
+            const button = document.createElement("button");
+            button.textContent = answer;
+            button.onclick = () => checkAnswer(index);
+            answersDiv.appendChild(button);
+        });
+    }
+
+    function checkAnswer(index) {
+        if (index === quiz[currentQuestion].correct) {
+            score++;
+            document.getElementById("result").textContent = "Correct!";
+        } else {
+            document.getElementById("result").textContent = "Wrong!";
+        }
+
+        document.getElementById("score").textContent = score;
+
+        currentQuestion++;
+        if (currentQuestion < quiz.length) {
+            setTimeout(loadQuestion, 1000);
+        } else {
+            document.getElementById("question").textContent = "Quiz finished!";
+            document.getElementById("answers").innerHTML = "";
+        }
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
